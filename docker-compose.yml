@@ -1,0 +1,78 @@
+# services:
+#   triobrics_lnpr:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#     container_name: triobrics_lnpr
+#     restart: unless-stopped
+#     env_file:
+#       - .env
+#     # environment:
+#       # - RTSP_URL=rtsp://172.22.147.211:8080/h264.sdp
+#       # - FRAME_SKIP=10
+#       # - LP_CONF_THRESHOLD=0.6
+#       # - OCR_CONF_THRESHOLD=0.7
+#       # - MOTION_THRESHOLD=0.01
+#       # - LOG_LEVEL=INFO
+#     volumes:
+#       - ./lnpr_outputs:/app/lnpr_outputs
+#       - ./lp_detection:/app/lp_detection
+#       - ./ocr:/app/ocr
+#       - ./video:/app/video
+
+
+
+# services:
+#   triobrics_lnpr:
+#     image: ghcr.io/naveenkumar-katomaran/craftsman_lnpr:latest
+#     container_name: triobrics_lnpr
+#     restart: unless-stopped
+#     env_file:
+#       - .env
+#     environment:
+#       - RTSP_URL=rtsp://admin:admin@123@192.168.1.40:554
+#       - CAMERA_ID=83dde245-5df6-4211-aa4d-cef91be9e9d1
+#       # - FRAME_SKIP=10
+#       # - LP_CONF_THRESHOLD=0.6
+#       # - OCR_CONF_THRESHOLD=0.7
+#       # - MOTION_THRESHOLD=0.01
+#       # - LOG_LEVEL=INFO
+#     volumes:
+#       - ./lnpr_outputs:/app/lnpr_outputs
+#       - ./lp_detection:/app/lp_detection
+#       - ./ocr:/app/ocr
+#       - ./video:/app/video
+
+
+services:
+  triobrics_lnpr_entry:
+    image: ghcr.io/naveenkumar-katomaran/craftsman_lnpr:latest
+    container_name: triobrics_lnpr_entry
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - RTSP_URL=rtsp://admin:admin@123@192.168.1.76:554
+      - CAMERA_ID=c3f14cd6-0d70-460a-bd93-66e51f0cecb9
+    volumes:
+      - ./lnpr_outputs/entry:/app/lnpr_outputs
+      - ./lp_detection:/app/lp_detection
+      - ./ocr:/app/ocr
+      - ./video/entry:/app/video
+      - ./logs :/app/logs
+
+  triobrics_lnpr_exit:
+    image: ghcr.io/naveenkumar-katomaran/craftsman_lnpr:latest
+    container_name: triobrics_lnpr_exit
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - RTSP_URL=rtsp://admin:admin@123@192.168.1.40:554
+      - CAMERA_ID=ec550677-fa5a-46f9-9137-03b9625469fc
+    volumes:
+      - ./lnpr_outputs/exit:/app/lnpr_outputs
+      - ./lp_detection:/app/lp_detection
+      - ./ocr:/app/ocr
+      - ./video/exit:/app/video
+      - ./logs :/app/logs
